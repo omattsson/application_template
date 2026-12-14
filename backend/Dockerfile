@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -o main ./api/
 
 # Final production image: minimal Alpine runtime, non-root user, binary only.
-FROM alpine:3.24 AS production
+FROM alpine:3.25 AS production
 # The upgrade picks up fixed Alpine packages that are newer than the
 # alpine:3.24 base image.
 RUN apk upgrade --no-cache && \
